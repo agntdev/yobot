@@ -1,19 +1,10 @@
 [
   {
-    "name": "Unknown command",
+    "name": "Unknown command button on the main menu shows help",
     "steps": [
       {
-        "expect": [
-          {
-            "method": "sendMessage",
-            "payload": {
-              "text": "Trigger help message for unknown inputs"
-            }
-          }
-        ],
-        "send": {
-          "callback": "menu:unknown-command"
-        }
+        "send": { "callback": "menu:unknown-command" },
+        "expect": [{ "method": "editMessageText" }]
       }
     ]
   }

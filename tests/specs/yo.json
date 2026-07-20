@@ -1,19 +1,17 @@
 [
   {
-    "name": "/yo",
+    "name": "/yo sends the fixed 'ыоыоы' message",
     "steps": [
       {
+        "send": { "text": "/yo" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Trigger the bot to send 'ыоыоы'"
+              "text": "ыоыоы"
             }
           }
-        ],
-        "send": {
-          "text": "/yo"
-        }
+        ]
       }
     ]
   }

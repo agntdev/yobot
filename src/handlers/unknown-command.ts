@@ -1,17 +1,16 @@
 import { Composer } from "grammy";
+import type { Ctx } from "../bot.js";
+import { registerMainMenuItem, inlineButton, inlineKeyboard } from "../toolkit/index.js";
 
-// SCAFFOLD — generated from the bot blueprint BEFORE the agent runs.
-// Keep a LIVE registration (.command / .callbackQuery / …) so this feature is
-// never an empty stub. Replace the reply body with real logic + copy; if you
-// change the user-facing text, update tests/specs to match EXACTLY.
-// Do NOT rewrite src/bot.ts — buildBot() already auto-loads this module.
-// Menu: wire this into /start via registerMainMenuItem({ label: "Unknown command", data: "menu:unknown-command" }) if the toolkit exposes it.
+registerMainMenuItem({ label: "Unknown command", data: "menu:unknown-command", order: 30 });
 
-const composer = new Composer();
+const composer = new Composer<Ctx>();
 
 composer.callbackQuery("menu:unknown-command", async (ctx) => {
   await ctx.answerCallbackQuery();
-  await ctx.reply("Trigger help message for unknown inputs");
+  await ctx.editMessageText("Используйте /yo — бот отправит \"ыоыоы\".", {
+    reply_markup: inlineKeyboard([[inlineButton("⬅️ Back to menu", "menu:main")]]),
+  });
 });
 
 export default composer;
