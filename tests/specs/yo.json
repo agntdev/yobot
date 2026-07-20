@@ -7,7 +7,7 @@
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Trigger the bot to send 'ыоыоы'"
+              "text": "ыоыоы"
             }
           }
         ],

@@ -44,7 +44,7 @@ export async function buildBot(token: string) {
     bot.use(mod.default);
   }
 
-  bot.on("message", (ctx) => ctx.reply("Sorry, I didn't understand that. Try /help."));
+  bot.on("message", (ctx) => ctx.reply("Используйте /yo — бот отправит \"ыоыоы\"."));
 
   return bot;
 }
